@@ -233,6 +233,34 @@ p {
   color: var(--color-accent-dark);
 }
 
+.hero-contact-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  margin: -0.55rem 0 1.1rem;
+  padding: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.88rem;
+  list-style: none;
+}
+
+.hero-contact-list a {
+  color: var(--color-accent-dark);
+  text-underline-offset: 3px;
+}
+
+.hero-contact-list i {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.hero-contact-list a,
+.hero-contact-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
 .hero-role {
   margin: -0.45rem 0 0.9rem;
   color: var(--color-accent-dark);
