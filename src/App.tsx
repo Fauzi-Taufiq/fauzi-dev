@@ -54,13 +54,6 @@ export default function App() {
         visual.append(badge);
       });
 
-      const pauseButton = document.createElement("button");
-      pauseButton.className = "hero-motion-control";
-      pauseButton.type = "button";
-      pauseButton.textContent = "Jeda";
-      pauseButton.setAttribute("aria-label", "Jeda animasi dekoratif");
-      pauseButton.setAttribute("aria-pressed", "false");
-      visual.querySelector(".portrait-caption")?.append(pauseButton);
     }
 
     const experienceList = document.querySelector<HTMLElement>(".experience-list");
@@ -95,7 +88,6 @@ export default function App() {
     const navLinks = [...document.querySelectorAll<HTMLAnchorElement>(".nav-link")];
     const sections = [...document.querySelectorAll<HTMLElement>("main section[id]")];
     const heroVisual = document.querySelector<HTMLElement>(".hero-visual");
-    const heroMotionControl = document.querySelector<HTMLButtonElement>(".hero-motion-control");
     const copyButton = document.querySelector<HTMLButtonElement>(".copy-email");
     const copyStatus = document.querySelector<HTMLElement>(".copy-status");
     const year = document.querySelector<HTMLElement>("#current-year");
@@ -281,16 +273,6 @@ export default function App() {
       heroVisual?.removeEventListener("pointermove", onHeroPointerMove);
       heroVisual?.removeEventListener("pointerleave", resetHeroPointer);
     });
-
-    const onToggleHeroMotion = () => {
-      const paused = heroMotionControl?.getAttribute("aria-pressed") !== "true";
-      heroMotionControl?.setAttribute("aria-pressed", String(paused));
-      heroMotionControl?.setAttribute("aria-label", paused ? "Lanjutkan animasi dekoratif" : "Jeda animasi dekoratif");
-      if (heroMotionControl) heroMotionControl.textContent = paused ? "Lanjut" : "Jeda";
-      heroVisual?.classList.toggle("hero-motion-paused", paused);
-    };
-    heroMotionControl?.addEventListener("click", onToggleHeroMotion);
-    cleanups.push(() => heroMotionControl?.removeEventListener("click", onToggleHeroMotion));
 
     const onImageLoad = (event: Event) => {
       const image = event.target;
